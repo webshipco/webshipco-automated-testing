@@ -1,16 +1,19 @@
 Feature: Contact
   As a visitor who wants help with testing
-  I want a contact form and an email address
+  I want a contact form
   So that I can reach Webship.co
 
   This suite never sends the form: it checks the fields, and what the
   browser says of a value before anything would be sent.
 
-  Scenario: The contact page gives an email address and a form that asks for a name, an email address and a message
+  Scenario: The contact page has only the form, which asks for a name, an email address and a message
     Given I am on "/contact"
     Then "title" should have text "Contact | Webship.co"
     And I should see the page title "Contact"
-    And the link "info@webship.co" with the href "mailto:info@webship.co" should exist
+    And "a[href^='mailto:']" should have a count of 0
+    And "a[href^='tel:']" should have a count of 0
+    And I should not see "+962"
+    And "iframe" should have a count of 0
     And the field "Your Name" should be required
     And the field "Business email" should be required
     And the field "Your message" should be required

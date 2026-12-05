@@ -1,18 +1,20 @@
 Feature: Services
-  As a team that wants automated testing
-  I want to see what Webship.co does for a project
-  So that I can ask for it
+  As the owner of the site
+  I want the Services page kept off the site
+  So that no visitor finds it, from the menu, a link or its address
 
-  Scenario: The Services page lists what Webship.co offers
-    Given I am on "/services"
-    Then "title" should have text "Services | Webship.co"
-    And I should see the page title "Services"
-    And "text='Automated Functional Testing Setup'" should be visible
-    And "text='Configure Remote CI/CD'" should be visible
-    And "text='Cucumber/Gherkin descriptions'" should be visible
+  The page was hidden on 2026-12-06 (archived, its menu link disabled, the home page's
+  "See all services" link removed).
 
-  Scenario: Contact Us on the Services page opens the contact page
-    Given I am on "/services"
-    When I click "Contact Us"
-    Then I should see the page title "Contact"
-    And the path should be "/contact"
+  Background:
+    Given the API base URL is "/"
+
+  Scenario: The address of the Services page is not public
+    When I send a GET request to "/services"
+    Then the API response code should be 403
+
+  Scenario: No page links to the Services page
+    Given I am on "/"
+    Then "a[href='/services']" should have a count of 0
+    When I go to "/about-us"
+    Then "a[href='/services']" should have a count of 0

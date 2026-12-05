@@ -4,7 +4,7 @@ Feature: Footer
   So that I can find them from every page
 
   Scenario: The footer links the company pages, the social accounts and the badge of this suite
-    Given I am on "/services"
+    Given I am on "/about-us"
     Then I see visible footer menu, social links
     And the link "Privacy" with the href "privacy-policy" within the element "footer" should exist
     And the link "About us" with the href "about-us" within the element "footer" should exist
@@ -19,5 +19,5 @@ Feature: Footer
     And the element "footer a" with the attribute "href" and the value "https://github.com/webshipco/webshipco-automated-testing/actions" should exist
 
   Scenario: The footer and the logo link to the address of each page
-    Given I am on "/services"
+    Given I am on "/about-us"
     Then "header a[href^='/index'], footer a[href^='/index']" should have a count of 0

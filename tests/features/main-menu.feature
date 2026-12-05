@@ -17,12 +17,12 @@ Feature: Main menu on a desktop
     And I don't see menu button
     And the link "Home" with the href "/" within the element "#header-nav" should exist
     And the link "Products" with the href "/products" within the element "#header-nav" should exist
-    And the link "Services" with the href "/services" within the element "#header-nav" should exist
     And the link "Docs" with the href "/docs" within the element "#header-nav" should exist
     And the link "Blog" with the href "/blog" within the element "#header-nav" should exist
     And the link "About us" with the href "/about-us" within the element "#header-nav" should exist
     And the link "Contact" with the href "/contact" within the element "#header-nav" should exist
-    And "#header-nav a" should have a count of 7
+    And "#header-nav a" should have a count of 6
+    And "#header-nav a[href='/services']" should have a count of 0
     And "#header-nav a[href^='/index']" should have a count of 0
 
   Scenario Outline: The "<link>" link of the main menu opens its page
@@ -34,7 +34,6 @@ Feature: Main menu on a desktop
     Examples:
       | link     | heading       | path      |
       | Products | Products      | /products |
-      | Services | Services      | /services |
       | Docs     | Documentation | /docs     |
       | Blog     | Blog          | /blog     |
       | Contact  | Contact       | /contact  |
