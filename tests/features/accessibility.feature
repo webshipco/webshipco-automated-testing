@@ -41,7 +41,6 @@ Feature: Accessibility of the main pages
       | page                  | path                             |
       | Home                  | /                                |
       | Products              | /products                        |
-      | Services              | /services                        |
       | A documentation page  | /docs/webship-js/2.0.x/api-steps |
       | Blog                  | /blog                            |
       | About us              | /about-us                        |

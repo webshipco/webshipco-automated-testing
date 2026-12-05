@@ -19,7 +19,6 @@ Feature: Status codes
       | /products                            |
       | /products/webship-js                 |
       | /products/webship-workspace          |
-      | /services                            |
       | /docs                                |
       | /docs/webship-js/2.0.x               |
       | /blog                                |

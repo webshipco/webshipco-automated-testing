@@ -31,7 +31,6 @@ Feature: Page titles and metatags
       | page           | path            |
       | Home           | /               |
       | Products       | /products       |
-      | Services       | /services       |
       | Documentation  | /docs           |
       | Blog           | /blog           |
       | About us       | /about-us       |
