@@ -18,10 +18,11 @@ Feature: Main menu on a desktop
     And the link "Home" with the href "/" within the element "#header-nav" should exist
     And the link "Products" with the href "/products" within the element "#header-nav" should exist
     And the link "Docs" with the href "/docs" within the element "#header-nav" should exist
+    And the link "Books" with the href "/docs/books" within the element "#header-nav" should exist
     And the link "Blog" with the href "/blog" within the element "#header-nav" should exist
     And the link "About us" with the href "/about-us" within the element "#header-nav" should exist
     And the link "Contact" with the href "/contact" within the element "#header-nav" should exist
-    And "#header-nav a" should have a count of 6
+    And "#header-nav a" should have a count of 7
     And "#header-nav a[href='/services']" should have a count of 0
     And "#header-nav a[href^='/index']" should have a count of 0
 
@@ -32,11 +33,12 @@ Feature: Main menu on a desktop
     And the path should be "<path>"
 
     Examples:
-      | link     | heading       | path      |
-      | Products | Products      | /products |
-      | Docs     | Documentation | /docs     |
-      | Blog     | Blog          | /blog     |
-      | Contact  | Contact       | /contact  |
+      | link     | heading       | path        |
+      | Products | Products      | /products   |
+      | Docs     | Documentation | /docs       |
+      | Books    | Books         | /docs/books |
+      | Blog     | Blog          | /blog       |
+      | Contact  | Contact       | /contact    |
 
   Scenario: The main menu of the privacy policy links to the address of each page
     A request to /index%2Ephp/<page> (an encoded "index.php/") once rendered
