@@ -13,7 +13,8 @@
     "footer About us link": "footer nav.menu--footer a[href$='/about-us']",
     "footer Contact link": "footer nav.menu--footer a[href$='/contact']",
     "social links": "footer nav.menu--social-media-menu",
-    "testing badge": "footer img[src*='/webshipco-automated-testing/actions/workflows/']"
+    "testing badge": "footer img[src*='/webshipco-automated-testing/actions/workflows/']",
+    "AI note": "footer .ai-readable-note"
   },
   "xpath": {}
 }

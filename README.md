@@ -57,6 +57,10 @@ A local copy on HTTPS with a locally issued certificate (a DDEV site, `LAUNCH_UR
 | `robots-and-sitemap.feature` | robots.txt keeps crawlers out of the administration and the login; sitemap.xml lists the documentation and the posts. |
 | `metatags.feature` | The title, description, Open Graph tags and canonical URL of the content pages. |
 | `accessibility.feature` | `@a11y`: language, landmarks, skip link, named links, buttons and fields, zoom, and a set of axe rules on the main pages. |
+| `ai-readable-llms-txt.feature` | `/llms.txt` as Markdown with the site name, the docs and the main and footer menus; robots.txt pointing at it; other `.txt` addresses still not found. |
+| `ai-readable-markdown.feature` | The Markdown version of a post, a product, a docs page and About us at `<address>.md` and for `Accept: text/markdown`; HTML for browsers; the `noindex` header and the canonical link. |
+| `ai-readable-access.feature` | `@access`: a hidden page has no Markdown, by address or by `Accept`; `/llms.txt` lists no hidden page and no back-end address. |
+| `ai-readable-footer.feature` | The note for people and AI under the copyright line, with its `/llms.txt` link, on a desktop and on a phone, and the axe WCAG 2.2 AA audit of the note at 1366 and 390 px. |
 | `site-health.feature` | The front page, the Drupal 11 generator, core's JavaScript settings, no PHP error, the page cache for a visitor, no administration shown to a visitor, the administration closed to a visitor. |
 
 ### Known issues of the site
