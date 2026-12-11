@@ -22,7 +22,6 @@ Feature: Accessibility of the main pages
       | Products              | /products                        |
       | A documentation page  | /docs/webship-js/2.0.x/api-steps |
       | Blog                  | /blog                            |
-      | Contact               | /contact                         |
 
   @known-issue
   Scenario Outline: <page> passes the WCAG 2.2 AA audit of axe
@@ -44,5 +43,4 @@ Feature: Accessibility of the main pages
       | A documentation page  | /docs/webship-js/2.0.x/api-steps |
       | Blog                  | /blog                            |
       | About us              | /about-us                        |
-      | Contact               | /contact                         |
       | Privacy policy        | /privacy-policy                  |

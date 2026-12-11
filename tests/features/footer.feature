@@ -8,7 +8,7 @@ Feature: Footer
     Then I see visible footer menu, social links
     And the link "Privacy" with the href "privacy-policy" within the element "footer" should exist
     And the link "About us" with the href "about-us" within the element "footer" should exist
-    And the link "Contact" with the href "contact" within the element "footer" should exist
+    And "footer a[href='/contact'], footer a[href^='mailto:']" should have a count of 0
     And the link "Github" with the href "https://github.com/webship" within the element "footer" should exist
     And the link "Gitlab" with the href "https://gitlab.com/webship" within the element "footer" should exist
     And the link "Bitbucket" with the href "https://bitbucket.org/webshipco" within the element "footer" should exist

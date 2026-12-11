@@ -34,5 +34,4 @@ Feature: Page titles and metatags
       | Documentation  | /docs           |
       | Blog           | /blog           |
       | About us       | /about-us       |
-      | Contact        | /contact        |
       | Privacy policy | /privacy-policy |

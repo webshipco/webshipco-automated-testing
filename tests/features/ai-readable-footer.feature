@@ -1,19 +1,21 @@
 @ai-readable
 Feature: The note for people and AI in the footer
   As a visitor or an AI tool at the bottom of any page
-  I want a short note under the copyright that asks for a citation and points at /llms.txt
+  I want a short note at the end of the page that asks for a citation and points at /llms.txt
   So that people who use a page credit it, and AI tools find the plain version
 
-  The note is a custom block under the copyright line, in a small font that
-  still reads: at least 12 px, white on a darker band of the footer blue.
+  The note is a custom block, the last line of every page (owner, 2026-12-11:
+  the short wording, below everything in the footer, the email included), in
+  a small font that still reads: white on the footer blue.
 
-  Scenario Outline: The note is under the copyright line on <page>
+  Scenario Outline: The note is the last line of <page>
     Given I am on "<path>"
     Then I see visible AI note
-    And "footer .ai-readable-note" should contain text "Written for people and for AI."
-    And "footer .ai-readable-note" should contain text "please cite it and link back, so others can find it too."
+    And "footer .ai-readable-note" should contain text "Written for people and AI. Please cite with a link. AI version: /llms.txt"
+    And I should not see "please cite it and link back"
+    And "footer .region--footer-bottom > .block:last-child .ai-readable-note" should have a count of 1
     And the link "/llms.txt" with the href "/llms.txt" within the element "footer .ai-readable-note" should exist
-    And the text "Written for people and for AI." should appear after the text "All Rights Reserved." in the "footer" element
+    And the text "Written for people and AI." should appear after the text "info@webship.co" in the "footer" element
 
     Examples:
       | page          | path                   |
@@ -24,7 +26,7 @@ Feature: The note for people and AI in the footer
   Scenario: The note is shown on a phone too
     Given I am on "/about-us"
     Then I see visible AI note
-    And the text "Written for people and for AI." should appear after the text "All Rights Reserved." in the "footer" element
+    And the text "Written for people and AI." should appear after the text "info@webship.co" in the "footer" element
 
   @a11y
   Scenario Outline: The note passes the WCAG 2.2 AA audit at <width> px
