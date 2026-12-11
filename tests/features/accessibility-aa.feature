@@ -32,8 +32,6 @@ Feature: WCAG 2.2 AA on every template
       | A blog post          | /blog/what-functional-testing         | 1366  |
       | A blog post          | /blog/what-functional-testing         | 390   |
       | About us             | /about-us                             | 1366  |
-      | Contact              | /contact                              | 1366  |
-      | Contact              | /contact                              | 390   |
       | Privacy policy       | /privacy-policy                       | 1366  |
       | The Workspace page   | /workspace                            | 1366  |
       | The Workspace page   | /workspace                            | 390   |

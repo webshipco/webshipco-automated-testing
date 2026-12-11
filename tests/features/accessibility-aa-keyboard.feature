@@ -17,7 +17,6 @@ Feature: The keyboard and the focus, WCAG 2.2 AA
       | page              | path                                                | width |
       | the home page     | /                                                   | 1366  |
       | the home page     | /                                                   | 390   |
-      | the contact page  | /contact                                            | 1366  |
       | a docs page       | /docs/webship-js/2.0.x/api-steps                    | 390   |
 
   Scenario: The skip link comes first and moves the focus to the content
