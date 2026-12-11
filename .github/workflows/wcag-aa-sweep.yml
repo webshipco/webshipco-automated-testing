@@ -1,0 +1,139 @@
+# The full-site WCAG 2.2 AA sweep: every page of the sitemap (or a sample),
+# the axe A and AA rules and the page-side checks, with one combined report of
+# the pages with violations, rule by rule. Run by hand only, never on a
+# schedule: the site has thousands of documentation pages.
+#
+# Gentle with the live site: the list is split into shards of about 800
+# pages that run one after another (max-parallel: 1), one page every 3 s at
+# most. A cold documentation page can take over 100 s, so a shard may take
+# hours. The same script sweeps a local copy: see the README.
+name: WCAG 2.2 AA sweep
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: 'How many pages, picked at random from the sitemap (empty: every page)'
+        required: false
+        default: ''
+      viewport:
+        description: 'Window size, width x height'
+        required: false
+        default: '1366x900'
+      theme:
+        description: 'The documentation in light or dark mode'
+        required: false
+        default: 'light'
+        type: choice
+        options: [light, dark]
+      shard_size:
+        description: 'Pages per shard'
+        required: false
+        default: '800'
+
+permissions:
+  contents: read
+
+# Never beside the daily run: both use the live site.
+concurrency:
+  group: live-site
+  cancel-in-progress: false
+
+env:
+  LAUNCH_URL: https://webship.co
+  SAMPLE: ${{ inputs.sample }}
+  SEED: '1'
+  VIEWPORT: ${{ inputs.viewport }}
+  THEME: ${{ inputs.theme }}
+  PACE_MS: '3000'
+  PAGE_TIMEOUT: '180000'
+
+jobs:
+  plan:
+    name: List the pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      count: ${{ steps.plan.outputs.shards_count }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - id: plan
+        name: Count the pages and split them
+        run: |
+          pages=$(LIST_ONLY=1 node scripts/a11y-sweep.js | tail -1)
+          size=${{ inputs.shard_size }}
+          count=$(( (pages + size - 1) / size ))
+          echo "$pages pages, $count shard(s) of up to $size"
+          echo "shards=$(seq -s, 1 $count | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
+          echo "shards_count=$count" >> "$GITHUB_OUTPUT"
+
+  sweep:
+    name: Shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    # Under the 6 h limit of a job: about 800 pages, 3 s each at best and
+    # 100 s and more for a cold one.
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      SHARDS: ${{ needs.plan.outputs.count }}
+      SHARD: ${{ matrix.shard }}
+      OUT: tests/reports/a11y-sweep/shard-${{ matrix.shard }}
+      STRICT: '0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Sweep the shard
+        run: node scripts/a11y-sweep.js
+      - name: Keep the shard's report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-sweep-shard-${{ matrix.shard }}
+          path: tests/reports/a11y-sweep/shard-${{ matrix.shard }}/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  report:
+    name: The combined report
+    needs: sweep
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: a11y-sweep-shard-*
+          path: shards
+      - name: Combine the shards
+        id: combine
+        run: |
+          node scripts/a11y-sweep-report.js tests/reports/a11y-sweep/all shards/*
+          cat tests/reports/a11y-sweep/all/sweep.md | head -40 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: a11y-sweep-report
+          path: tests/reports/a11y-sweep/all/
+          retention-days: 30
+      - name: Every page passes WCAG 2.2 AA
+        run: node -e "const s=require('./tests/reports/a11y-sweep/all/sweep.json').summary; console.log(s.clean+'/'+s.pages+' pages clean'); process.exit(s.clean===s.pages?0:1)"

@@ -57,6 +57,9 @@ A local copy on HTTPS with a locally issued certificate (a DDEV site, `LAUNCH_UR
 | `robots-and-sitemap.feature` | robots.txt keeps crawlers out of the administration and the login; sitemap.xml lists the documentation and the posts. |
 | `metatags.feature` | The title, description, Open Graph tags and canonical URL of the content pages. |
 | `accessibility.feature` | `@a11y`: language, landmarks, skip link, named links, buttons and fields, zoom, and a set of axe rules on the main pages. |
+| `accessibility-aa.feature` | `@a11y @wcag-aa`: WCAG 2.2 AA on one page of each template at 1366 px, the templates whose layout changes at 390 px too, the documentation in its light and dark mode: the axe A and AA rules, and no sideways scrolling. |
+| `accessibility-aa-keyboard.feature` | `@a11y @wcag-aa`: the keyboard: the first focus stops of the main templates show a focus indicator with 3:1 that nothing hides (not the header that stays at the top), the skip link, the main menu, the Menu button on a phone, the docs side navigation, the docs search, a copy button and the cookie consent. |
+| `accessibility-aa-presentation.feature` | `@a11y @wcag-aa`: 200 % zoom without sideways scrolling, the WCAG text spacing without cut-off text, and no media that plays sound by itself. |
 | `ai-readable-llms-txt.feature` | `/llms.txt` as Markdown with the site name, the docs and the main and footer menus; robots.txt pointing at it; other `.txt` addresses still not found. |
 | `ai-readable-markdown.feature` | The Markdown version of a post, a product, a docs page and About us at `<address>.md` and for `Accept: text/markdown`; HTML for browsers; the `noindex` header and the canonical link. |
 | `ai-readable-access.feature` | `@access`: a hidden page has no Markdown, by address or by `Accept`; `/llms.txt` lists no hidden page and no back-end address. |
@@ -75,7 +78,26 @@ A scenario that fails because of a defect of webship.co is tagged `@known-issue`
 | `cookie-consent.feature`: no analytics cookie is set before the visitor chooses | Google Analytics loads and sets its `_ga` cookies whatever the choice in the consent manager. |
 | `robots-and-sitemap.feature`: sitemap.xml lists the main pages | The products, the blog, Services, About us, Contact and the privacy policy are not in the sitemap. |
 | `metatags.feature`: a description and an Open Graph title on the main pages | The home page, Products, Services, Contact and the blog have no description; none of the eight main pages has `og:title`. |
-| `accessibility.feature`: the WCAG 2.2 AA audit of axe | Every main page fails it: too little colour contrast on every page, images without alt text on all but the privacy policy, a code block the keyboard cannot scroll (documentation), links told apart by colour alone (privacy policy). |
+
+## WCAG 2.2 AA
+
+The site is held to [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, in three layers:
+
+1. **The daily run** (`npm test` locally; in the CI the job **WCAG 2.2 AA on webship.co**, beside the main job, runs `npm run test:a11y`, so the run takes only a little longer): the three `accessibility-aa*.feature` files above. axe checks the rules of the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa`; its `best-practice` rules are written to the report and never fail a scenario. The suite's own checks cover what axe leaves out: reflow, 200 % zoom, text spacing, the focus indicator and focus not obscured, media that plays by itself. `npm run test:a11y` runs only these.
+2. **The full-site sweep** (`scripts/a11y-sweep.js`, the [WCAG 2.2 AA sweep](.github/workflows/wcag-aa-sweep.yml) workflow): the same axe gate and page checks on every page of the sitemap, plus the pages it does not list (`scripts/a11y-sweep-extra.txt`: the books, the search, the page-not-found page). The workflow runs by hand only, never on a schedule: it splits the pages into shards of about 800 that run one after another, one page every 3 s at most, and joins their reports into one, listing the pages with violations rule by rule. A sample size is optional.
+3. **AAA, reported only**: the CI also runs the axe AAA tags on ten pages, one of each main template (`scripts/a11y-aaa-pages.txt`, `npm run a11y:aaa`), and keeps the report with the run. It shows the progress beyond AA and never fails the run.
+
+What a tool cannot decide (captions, the meaning of a heading or a link, the order of reading, consistent navigation, and the other manual criteria) is listed in [docs/wcag-2.2-aa.md](docs/wcag-2.2-aa.md) with how each was checked and its status.
+
+### Sweep a local copy first
+
+```bash
+LAUNCH_URL=https://example.ddev.site node scripts/a11y-sweep.js          # every page, 1366 px, light
+LAUNCH_URL=https://example.ddev.site SAMPLE=150 THEME=dark VIEWPORT=390x844 node scripts/a11y-sweep.js
+LAUNCH_URL=https://example.ddev.site PATHS=scripts/a11y-templates.txt node scripts/a11y-sweep.js
+```
+
+The report is `tests/reports/a11y-sweep/sweep.md` (and `sweep.json`); the run fails when a page breaks an AA rule (`STRICT=0` only reports). On a local site (`*.ddev.site`, `localhost`) `PACE_MS` may go below 3 s; on any other site it never does. Sweep the live site only by hand, with the workflow.
 
 ## The steps it uses
 
@@ -100,7 +122,7 @@ The steps come from three places, in this order in `cucumber.js`:
    | `the checkbox labeled "…" should be checked / unchecked` | The switches of the consent manager, by their label. |
 
    The steps of the pack that log in, create content or read the administration pages are not used: this suite is a visitor. `cucumber.js` gives the pack no `users`, and nothing needs one.
-3. **This suite's own steps**, in `tests/step-definitions/visitor.steps.js`: `the field "…" should pass / fail the browser's validation` (the browser's own check of a value, nothing sent) and `the images in "…" should be loaded`. A hook there answers Google Analytics with an empty response, so a run is not counted in the site's analytics; a scenario tagged `@analytics` lets it load.
+3. **This suite's own steps**, in `tests/step-definitions/wcag-aa.steps.js` (with `tests/support/wcag-aa.js`, shared with the sweep): `the page should pass the WCAG 2.2 AA audit`, `the page should not scroll sideways`, `… at 200 % zoom`, `no text should be cut off with the WCAG text spacing`, `no media should play sound by itself`, `the first <n> focus stops should show a focus indicator that nothing hides`, `I press Tab until the focus is on "…"`, `the focused element should be visible with a focus indicator` and `I switch the documentation to light/dark mode`. They are proposed for webship-js, whose `at level "AA"` step has no best-practice report and whose `"AAA"` level leaves out `wcag22aa`. And in `tests/step-definitions/visitor.steps.js`: `the field "…" should pass / fail the browser's validation` (the browser's own check of a value, nothing sent) and `the images in "…" should be loaded`. A hook there answers Google Analytics with an empty response, so a run is not counted in the site's analytics; a scenario tagged `@analytics` lets it load.
 
 The scenarios follow the practice of the book *Automated Functional Testing Recipes*: visibility with the visible and hidden steps rather than `I should see` (which ignores letter case and reads hidden text); waits that end as soon as the page is ready, never a sleep; fields by their label; no comment at the end of a step line.
 
@@ -125,6 +147,9 @@ Each run writes `tests/reports/cucumber_report.json` (cucumber's JSON) and `test
 | `npm run test:known-issues` | Only the scenarios tagged `@known-issue`. |
 | `npm run test:headed` | The suite in a visible browser. |
 | `npm run generate-reports` | The HTML report from the JSON report, again (`--format pdf` or `all`). |
+| `npm run test:a11y` | Only the WCAG 2.2 AA scenarios. |
+| `npm run a11y:sweep` | The full-site sweep (see WCAG 2.2 AA). |
+| `npm run a11y:aaa` | The AAA report of ten pages, one of each main template; never fails. |
 
 One feature: `npx cucumber-js tests/features/mobile-menu.feature`. One tag: `CUCUMBER_TAGS="@mobile and not @known-issue" npm test` (`CUCUMBER_TAGS` replaces the default expression).
 

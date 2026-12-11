@@ -23,26 +23,3 @@ Feature: Accessibility of the main pages
       | A documentation page  | /docs/webship-js/2.0.x/api-steps |
       | Blog                  | /blog                            |
       | Contact               | /contact                         |
-
-  @known-issue
-  Scenario Outline: <page> passes the WCAG 2.2 AA audit of axe
-    Every main page fails it today on colours alone: the copyright line of
-    the footer (white on the footer blue, 3.55:1), the link blue (4.29:1)
-    and the grey of the documentation (4.37:1) are under 4.5:1
-    (color-contrast, serious), and links in the text of the privacy policy
-    are told apart by colour alone (link-in-text-block, serious). Fixed on
-    2026-11-18: the alt text of the pictures, the colours of the code blocks
-    and the keyboard reaching a code block that scrolls.
-
-    Given I am on "<path>"
-    Then the page should pass an accessibility audit at level "AA"
-
-    Examples:
-      | page                  | path                             |
-      | Home                  | /                                |
-      | Products              | /products                        |
-      | A documentation page  | /docs/webship-js/2.0.x/api-steps |
-      | Blog                  | /blog                            |
-      | About us              | /about-us                        |
-      | Contact               | /contact                         |
-      | Privacy policy        | /privacy-policy                  |

@@ -1,0 +1,11 @@
+# The pages of the AAA report the CI writes (npm run a11y:aaa): one of each main template, never gating.
+/
+/products/webship-js
+/blog/what-functional-testing
+/contact
+/docs
+/docs/webship-js/2.0.x/api-steps
+/docs/webship-js/2.0.x/drupal-core-step-definitions
+/docs/books/automated-functional-testing-recipes/chapter-15-accessibility-testing
+/docs/webship-workspace/1.0.x/plugins/docker
+/search/node?keys=webship-js
