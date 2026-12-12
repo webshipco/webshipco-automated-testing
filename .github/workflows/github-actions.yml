@@ -52,7 +52,10 @@ jobs:
       - name: Check for undefined and ambiguous steps
         run: npm run test:dry-run
 
+      # The WCAG 2.2 AA scenarios run in the job beside this one.
       - name: Run tests
+        env:
+          CUCUMBER_TAGS: not @known-issue and not @wip and not @wcag-aa
         run: npm test
 
       - name: Keep the reports
@@ -60,6 +63,62 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: webship-js-reports
+          path: |
+            tests/reports/
+            tests/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The WCAG 2.2 AA gate (tests/features/accessibility-aa*.feature) and the
+  # AAA report, beside the job above: the run takes little longer than before.
+  a11y:
+    name: WCAG 2.2 AA on webship.co
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      FORCE_COLOR: "1"
+      LAUNCH_URL: https://webship.co
+      SLOW_MO: "0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the WCAG 2.2 AA scenarios
+        run: npm run test:a11y
+
+      # WCAG 2.2 AAA on ten pages, one of each main template: a report of the progress
+      # beyond the AA gate, kept with the reports. It never fails the run.
+      - name: The WCAG 2.2 AAA report
+        if: always()
+        continue-on-error: true
+        env:
+          LEVEL: AAA
+          STRICT: '0'
+          PATHS: scripts/a11y-aaa-pages.txt
+          OUT: tests/reports/a11y-aaa
+        run: |
+          node scripts/a11y-sweep.js | tail -3
+          head -30 tests/reports/a11y-aaa/sweep.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: wcag-aa-reports
           path: |
             tests/reports/
             tests/screenshots/

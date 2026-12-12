@@ -18,7 +18,11 @@
     "test:dry-run": "cucumber-js --config cucumber.js --dry-run",
     "test:known-issues": "CUCUMBER_TAGS=@known-issue cucumber-js --config cucumber.js",
     "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
-    "generate-reports": "generate-reports"
+    "generate-reports": "generate-reports",
+    "test:a11y": "CUCUMBER_TAGS=\"@wcag-aa and not @known-issue\" cucumber-js --config cucumber.js",
+    "a11y:sweep": "node scripts/a11y-sweep.js",
+    "a11y:sweep:report": "node scripts/a11y-sweep-report.js",
+    "a11y:aaa": "LEVEL=AAA STRICT=0 PATHS=scripts/a11y-aaa-pages.txt OUT=tests/reports/a11y-aaa node scripts/a11y-sweep.js"
   },
   "devDependencies": {
     "@webship-js/drupal-core-steps": "^2.2.3",
