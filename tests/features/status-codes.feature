@@ -23,7 +23,6 @@ Feature: Status codes
       | /docs/webship-js/2.0.x               |
       | /blog                                |
       | /about-us                            |
-      | /contact                             |
       | /privacy-policy                      |
 
   Scenario: A page that does not exist answers 404

@@ -22,4 +22,3 @@ Feature: Accessibility of the main pages
       | Products              | /products                        |
       | A documentation page  | /docs/webship-js/2.0.x/api-steps |
       | Blog                  | /blog                            |
-      | Contact               | /contact                         |

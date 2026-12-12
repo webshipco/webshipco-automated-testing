@@ -38,8 +38,9 @@ Feature: robots.txt and sitemap.xml
 
   Scenario: sitemap.xml lists the main pages of the site
     Besides the home page, the documentation and the blog posts, the sitemap
-    lists the products, the blog itself, About us, Contact and the privacy
-    policy (since 2026-11-18; Services was hidden on 2026-12-06). Its addresses are those of
+    lists the products, the blog itself, About us and the privacy
+    policy (since 2026-11-18; Services was hidden on 2026-12-06, the contact
+    page removed on 2026-12-11). Its addresses are those of
     https://webship.co, the base URL the sitemap is built with. They are on
     the first page of the sitemap.
 
@@ -50,5 +51,5 @@ Feature: robots.txt and sitemap.xml
     And the API response should contain "<loc>https://webship.co/products/webship-workspace</loc>"
     And the API response should contain "<loc>https://webship.co/blog</loc>"
     And the API response should contain "<loc>https://webship.co/about-us</loc>"
-    And the API response should contain "<loc>https://webship.co/contact</loc>"
+    And the API response should not contain "<loc>https://webship.co/contact</loc>"
     And the API response should contain "<loc>https://webship.co/privacy-policy</loc>"

@@ -30,7 +30,6 @@ Feature: Zoom, text spacing and media, WCAG 2.2 AA
       | page            | path                                    |
       | Home            | /                                       |
       | Products        | /products                               |
-      | Contact         | /contact                                |
       | A docs page     | /docs/webship-js/2.0.x/api-steps        |
 
   Scenario Outline: Nothing plays sound by itself on <page>
