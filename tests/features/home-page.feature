@@ -18,14 +18,12 @@ Feature: Home page
     And "Webship-js" should be in the breadcrumb
     And the url should match "/products/webship-js/releases/[0-9]+[.][0-9]+[.][0-9]+$"
 
-  Scenario: The newsletter form asks for an email address and is never sent
+  Scenario: The home page has no newsletter form
+    The newsletter form was removed on 2026-12-11, with the webform module.
+
     Given I am on the homepage
-    Then the field "Email" should be required
-    And the link "Privacy Policy" with the href "/privacy-policy" should exist
-    When I fill in "Email" with "not an email address"
-    Then the field "Email" should fail the browser's validation
-    When I fill in "Email" with "visitor@example.com"
-    Then the field "Email" should pass the browser's validation
+    Then "form.webform-submission-form" should have a count of 0
+    And I should not see "Subscribe to our newsletter"
 
   Scenario: The pictures of the latest blog posts do not link to the picture's edit form
     Each of the latest posts opens from its title. Until 2026-11-18 its
