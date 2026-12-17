@@ -65,7 +65,7 @@ Feature: The keyboard and the focus, WCAG 2.2 AA
     Then the focused element should be visible with a focus indicator
     When I press the key "Enter"
     Then the focused element should match ".docs-search__input"
-    When I fill in "Search pages, steps and guides" with "keyboard" by its "placeholder" attribute
+    When I fill in "Search the documentation" with "keyboard" by its "placeholder" attribute
     Then "#docs-search" should contain text "Keyboard"
     When I press the key "Escape"
     Then the focused element should match "[data-docs-search-open]"
