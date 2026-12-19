@@ -44,4 +44,4 @@ Feature: Documentation
     Given I am on "/docs/webship-js/2.0.x/drupal-core-step-definitions"
     Then I should see the page title "Drupal Core Steps"
     And "Webship JS 2.0.x" should be in the breadcrumb
-    And "text=npm install --save-dev @webship-js/drupal-core-steps" should be visible
+    And "text=npm install --save-dev webship-js @webship-js/drupal-core-steps" should be visible
